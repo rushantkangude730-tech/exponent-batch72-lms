@@ -1,0 +1,5 @@
+package com.exponent.lms.entity;
+
+public class User {
+
+}

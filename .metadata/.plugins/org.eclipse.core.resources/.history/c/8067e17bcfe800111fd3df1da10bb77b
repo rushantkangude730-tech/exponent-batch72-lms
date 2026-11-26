@@ -1,0 +1,27 @@
+package com.exponent.lms.entity;
+
+
+public class User {
+	
+//	id;
+//	customerCode; 
+//	firstName;
+//	middleName;
+//	lastName;
+//	email;
+//	mobileNumber;
+//	password;
+//	dateOfBirth;
+//	gender;
+//	aadhaarNumber;
+//	panNumber;
+//	profilePhoto;
+//	active
+//	accountLocked
+//	lastLogin;
+//	createdAt;
+//	updatedAt;
+//	createdBy;
+//	updatedBy;
+
+}

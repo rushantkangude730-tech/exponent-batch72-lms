@@ -1,0 +1,70 @@
+package com.exponent.lms.entity;
+
+import java.time.LocalDate;
+
+import javax.persistence.Entity;
+import javax.persistence.Table;
+
+import com.exponent.lms.enums.Gender;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "user")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class User {
+	
+//	id;
+	private long id;
+	
+//	customerCode; 
+	private String customerCode;
+	
+//	firstName;
+	private String firstName;
+	
+//	middleName;
+	private String middleName;
+	
+//	lastName;
+	private String lastName;
+	
+//	email;
+	private String email;
+	
+//	mobileNumber;
+	private String mobileNumber;
+	
+//	password;
+	private String password;
+	
+//	dateOfBirth;
+	private LocalDate dateOfBirth;
+	
+//	gender;
+	private Gender gender;
+	
+//	aadhaarNumber;
+	private String aadharNumber;
+	
+//	panNumber;
+	private String panNumber;
+	
+//	profilePhoto;
+	private String profilePhoto;
+	
+//	active
+//	accountLocked
+//	lastLogin;
+//	createdAt;
+//	updatedAt;
+//	createdBy;
+//	updatedBy;
+
+}

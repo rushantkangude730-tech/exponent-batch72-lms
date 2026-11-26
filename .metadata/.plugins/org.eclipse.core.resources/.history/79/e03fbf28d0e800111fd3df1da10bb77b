@@ -1,0 +1,5 @@
+package com.exponent.lms.enums;
+
+public enum Gender {
+
+}

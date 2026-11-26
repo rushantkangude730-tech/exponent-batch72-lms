@@ -1,0 +1,19 @@
+
+# Java
+*.class
+
+# Maven
+target/
+
+# IDE
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+
+# Logs
+*.log
+
+# Secrets
+.env
