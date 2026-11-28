@@ -46,7 +46,7 @@ public class User {
     private Long id;
 
     @Column(name = "customer_code", unique = true, length = 20)
-    private String customerCode; 
+    private String customerCode;  // 
 
     @Column(name = "first_name", nullable = false, length = 50)
     private String firstName;

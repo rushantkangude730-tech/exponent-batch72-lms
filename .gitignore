@@ -1,4 +1,7 @@
 
+# Eclipse / STS workspace
+.metadata/
+
 # Java
 *.class
 
