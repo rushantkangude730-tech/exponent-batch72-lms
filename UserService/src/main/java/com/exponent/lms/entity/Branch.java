@@ -32,7 +32,7 @@ public class Branch {
     @Column(name = "branch_id")
     private Long id;
 
-    @Column(name = "branch_code", nullable = false, unique = true, length = 20)
+    @Column(name = "branch_code", unique = true, length = 20)
     private String branchCode;
 
     @Column(name = "branch_name", nullable = false, length = 100)

@@ -3,8 +3,8 @@ package com.exponent.lms.dto.request;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 
-import com.exponent.lms.util.ModuleType;
-import com.exponent.lms.util.PermissionType;
+import com.exponent.lms.enums.ModuleType;
+import com.exponent.lms.enums.PermissionType;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

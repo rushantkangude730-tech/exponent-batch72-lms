@@ -16,9 +16,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class CreateBranchRequest {
 
-    @NotBlank(message = "Branch code is required")
-    @Size(max = 20, message = "Branch code cannot exceed 20 characters")
-    private String branchCode;
+//    @NotBlank(message = "Branch code is required")
+//    @Size(max = 20, message = "Branch code cannot exceed 20 characters")
+//    private String branchCode;
 
     @NotBlank(message = "Branch name is required")
     @Size(max = 100, message = "Branch name cannot exceed 100 characters")
