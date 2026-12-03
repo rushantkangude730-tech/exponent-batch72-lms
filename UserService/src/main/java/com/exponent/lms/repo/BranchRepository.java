@@ -8,10 +8,9 @@ import org.springframework.stereotype.Repository;
 import com.exponent.lms.entity.Branch;
 
 @Repository
-public interface BranchRepo extends JpaRepository<Branch, Long> {
-	
-	
-	boolean existsByBranchNameIgnoreCaseAndCityIgnoreCase(String branchName, String city);
+public interface BranchRepository extends JpaRepository<Branch, Long> {
+
+    boolean existsByBranchCode(String branchCode);
 
     boolean existsByIfscCode(String ifscCode);
 
@@ -20,4 +19,5 @@ public interface BranchRepo extends JpaRepository<Branch, Long> {
     boolean existsByPhoneNumber(String phoneNumber);
 
     Optional<Branch> findByBranchCode(String branchCode);
+
 }

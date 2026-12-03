@@ -1,27 +1,25 @@
 package com.exponent.lms.dto.response;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
-import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 @Data
-@NoArgsConstructor
-@AllArgsConstructor
 @Builder
 public class ErrorResponse {
-	
-	public LocalDateTime timestamp;
-	
-	public int status;
-	
-	public String error;
-	
-	public String message;
-	
-	public String path;
+
+    private LocalDateTime timestamp;
+
+    private int status;
+
+    private String error;
+
+    private String message;
+
+    private String path;
+
+    private List<String> validationErrors;
 
 }
