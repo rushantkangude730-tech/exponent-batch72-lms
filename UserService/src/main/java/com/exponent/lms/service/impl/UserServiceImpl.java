@@ -3,9 +3,15 @@ package com.exponent.lms.service.impl;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.Set;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,7 +22,9 @@ import com.exponent.lms.dto.request.UpdateUserRequest;
 import com.exponent.lms.dto.request.UserRegistrationRequest;
 import com.exponent.lms.dto.response.ApiResponse;
 import com.exponent.lms.dto.response.LoginResponse;
+import com.exponent.lms.dto.response.UserAuthResponse;
 import com.exponent.lms.dto.response.UserResponse;
+import com.exponent.lms.dto.response.UserSummaryResponse;
 import com.exponent.lms.entity.Address;
 import com.exponent.lms.entity.Branch;
 import com.exponent.lms.entity.Role;
@@ -178,15 +186,60 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
+	@Transactional(readOnly = true)
 	public UserResponse getUserById(Long id) {
-		// TODO Auto-generated method stub
-		return null;
+
+	    LOGGER.info("Fetching user with ID: {}", id);
+
+	    User user = userRepository.findById(id)
+	            .orElseThrow(() ->
+	                    new ResourceNotFoundException(
+	                            "User not found with ID: " + id));
+
+	    return userMapper.toResponse(user);
 	}
 
 	@Override
-	public List<UserResponse> getAllUsers() {
-		// TODO Auto-generated method stub
-		return null;
+	@Transactional(readOnly = true)
+	public Page<UserSummaryResponse> getAllUsers(int page, int size) {
+
+	    LOGGER.info("Fetching users. Page: {}, Size: {}", page, size);
+
+	    Pageable pageable = PageRequest.of(
+	            page,
+	            size,
+	            Sort.by("createdAt").descending()
+	    );
+
+	    Page<User> users = userRepository.findAll(pageable);
+
+	    return users.map(userMapper::toSummary);
+	}
+	
+	@Override
+	@Transactional(readOnly = true)
+	public UserAuthResponse getUserByEmail(String email) {
+
+	    LOGGER.info("Fetching authentication details for email: {}", email);
+
+	    User user = userRepository.findByEmail(email)
+	            .orElseThrow(() ->
+	                    new ResourceNotFoundException(
+	                            "User not found with email: " + email));
+
+	    Set<String> roles = user.getRoles()
+	            .stream()
+	            .map(role -> role.getRoleName().name())
+	            .collect(Collectors.toSet());
+
+	    return UserAuthResponse.builder()
+	            .id(user.getId())
+	            .email(user.getEmail())
+	            .password(user.getPassword())
+	            .active(user.getActive())
+	            .accountLocked(user.getAccountLocked())
+	            .roles(roles)
+	            .build();
 	}
 
 	@Override
