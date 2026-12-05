@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.data.domain.Page;
 
+import com.exponent.lms.dto.request.AssignRoleRequest;
 import com.exponent.lms.dto.request.ChangePasswordRequest;
 import com.exponent.lms.dto.request.LoginRequest;
 import com.exponent.lms.dto.request.UpdateUserRequest;
@@ -31,6 +32,8 @@ public interface UserService {
 	    ApiResponse changePassword(Long id, ChangePasswordRequest request);
 	    
 	    UserAuthResponse getUserByEmail(String email);
+	    
+	    ApiResponse assignRole(AssignRoleRequest request);
 
 
 }

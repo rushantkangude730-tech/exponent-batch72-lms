@@ -9,6 +9,7 @@ import javax.validation.ConstraintViolationException;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -96,6 +97,22 @@ public class GlobalExceptionHandler {
 				.validationErrors(errors).path(request.getRequestURI()).build();
 
 		return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+	}
+	
+	@ExceptionHandler(AccessDeniedException.class)
+	public ResponseEntity<ErrorResponse> handleAccessDenied(
+	        AccessDeniedException ex,
+	        HttpServletRequest request) {
+
+	    ErrorResponse response = ErrorResponse.builder()
+	            .timestamp(LocalDateTime.now())
+	            .status(HttpStatus.FORBIDDEN.value())
+	            .error(HttpStatus.FORBIDDEN.getReasonPhrase())
+	            .message("You do not have permission to access this resource")
+	            .path(request.getRequestURI())
+	            .build();
+
+	    return new ResponseEntity<>(response, HttpStatus.FORBIDDEN);
 	}
 
 	@ExceptionHandler(Exception.class)

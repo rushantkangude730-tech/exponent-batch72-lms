@@ -16,6 +16,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.exponent.lms.dto.request.AssignRoleRequest;
 import com.exponent.lms.dto.request.ChangePasswordRequest;
 import com.exponent.lms.dto.request.LoginRequest;
 import com.exponent.lms.dto.request.UpdateUserRequest;
@@ -110,7 +111,7 @@ public class UserServiceImpl implements UserService {
                         new ResourceNotFoundException(
                                 AppConstants.BRANCH_NOT_FOUND));
 
-        // Fetch Role
+        // Fetch Role  // 90% - 
         Role role = roleRepository
 
                 .findByRoleName(RoleType.CUSTOMER)
@@ -258,6 +259,40 @@ public class UserServiceImpl implements UserService {
 	public ApiResponse changePassword(Long id, ChangePasswordRequest request) {
 		// TODO Auto-generated method stub
 		return null;
+	}
+	
+	@Override
+	public ApiResponse assignRole(AssignRoleRequest request) {
+
+	    LOGGER.info("Assigning role {} to user {}",
+	            request.getRoleId(), request.getUserId());
+
+	    User user = userRepository.findById(request.getUserId())
+	            .orElseThrow(() -> new ResourceNotFoundException(
+	                    "User not found with ID: " + request.getUserId()));
+
+	    Role role = roleRepository.findById(request.getRoleId())
+	            .orElseThrow(() -> new ResourceNotFoundException(
+	                    "Role not found with ID: " + request.getRoleId()));
+
+	    if (!Boolean.TRUE.equals(role.getActive())) {
+	        throw new BadRequestException("Cannot assign an inactive role.");
+	    }
+
+	    if (!user.getRoles().add(role)) {
+	        throw new BadRequestException(
+	                "User already has this role.");
+	    }
+
+	    userRepository.save(user);
+
+	    LOGGER.info("Role assigned successfully to user {}", user.getId());
+
+	    return ApiResponse.builder()
+	            .status(200)
+	            .message("Role assigned successfully.")
+	            .timestamp(LocalDateTime.now())
+	            .build();
 	}
     
 }

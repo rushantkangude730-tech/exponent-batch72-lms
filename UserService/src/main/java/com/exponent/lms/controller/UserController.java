@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,7 +15,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.exponent.lms.dto.request.AssignRoleRequest;
 import com.exponent.lms.dto.request.UserRegistrationRequest;
+import com.exponent.lms.dto.response.ApiResponse;
 import com.exponent.lms.dto.response.UserAuthResponse;
 import com.exponent.lms.dto.response.UserResponse;
 import com.exponent.lms.dto.response.UserSummaryResponse;
@@ -66,6 +69,27 @@ public class UserController {
 
         return ResponseEntity.ok(response);
     }
+    
+    @GetMapping("/admin/dashboard")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<String> adminDashboard() {
+        return ResponseEntity.ok("Welcome Admin");
+    }
+    
+    @PostMapping("/assign-role")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<ApiResponse> assignRole(
+            @Valid @RequestBody AssignRoleRequest request) {
+
+        ApiResponse response = userService.assignRole(request);
+
+        return ResponseEntity.ok(response);
+    }
+    
+   // login - Customer - token
+    // http://localhost:8004//api/v1/users/admin/dashboard - customer token ? 
+    // login with admin - token
+    // http://localhost:8004//api/v1/users/admin/dashboard - admin token ?
 
 
 }
